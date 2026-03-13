@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>バスケ チーム分け & リーグ戦</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ヘッダー -->
+    <header>
+        <h1>🏀 バスケ チーム分け & リーグ戦</h1>
+    </header>
+
+    <!-- タブ -->
+    <nav class="tabs">
+        <button class="tab active" data-tab="member">メンバー登録</button>
+        <button class="tab" data-tab="team">チーム分け</button>
+        <button class="tab" data-tab="match">対戦・勝敗</button>
+    </nav>
+
+    <main>
+
+        <!-- メンバー登録タブ -->
+        <section id="member" class="tab-content active">
+            <h2>メンバー登録</h2>
+
+            <div class="form">
+                <textarea id="bulkNames" placeholder="名前を改行区切りで入力"></textarea>
+
+                <div class="row">
+                    <select id="gender">
+                        <option value="male">男性</option>
+                        <option value="female">女性</option>
+                    </select>
+
+                    <select id="level">
+                        <option value="3">上級</option>
+                        <option value="2">中級</option>
+                        <option value="1">ビギナー</option>
+                    </select>
+
+                    <button onclick="addMembers()">追加</button>
+                </div>
+
+                <!-- <div class="row">
+                    <input type="number" id="dummyCount" placeholder="ダミー人数" min="1">
+                    <button onclick="generateDummyMembers()">🧪 ダミーデータ生成</button>
+                </div> -->
+            </div>
+
+            <p class="count">登録人数：<span id="memberCount">0</span> 人</p>
+
+            <ul id="memberList" class="list"></ul>
+        </section>
+
+        <!-- チーム分けタブ -->
+        <section id="team" class="tab-content">
+            <h2>チーム分け</h2>
+
+            <div class="row">
+                <label>
+                    チーム数：
+                    <input type="number" id="teamCount" value="3" min="2">
+                </label>
+                <button onclick="createTeamsHandler()">チーム分け実行</button>
+
+                <p class="count">アクティブ人数：<span id="activeCount">0</span> 人</p>
+            </div>
+
+            <!-- 現在試合中 -->
+            <h3 class="section-title">現在試合中</h3>
+            <div id="currentTeams" class="current-teams"></div>
+
+            <hr class="divider">
+
+            <!-- 待機中 -->
+            <h3 class="section-title">待機中のチーム</h3>
+            <div id="waitingTeams" class="waiting-teams"></div>
+        </section>
+
+        <!-- 試合タブ -->
+        <section id="match" class="tab-content">
+            <div id="progress" class="progress">
+                <div id="progressFill" class="progress-fill"></div>
+                <span id="progressText"></span>
+            </div>
+
+            <h2>リーグ戦</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>試合</th>
+                        <th>対戦</th>
+                        <th>勝利</th>
+                    </tr>
+                </thead>
+                <tbody id="matchList"></tbody>
+            </table>
+
+            <h3>対戦表</h3>
+            <table id="leagueMatrix"></table>
+        </section>
+
+        <!-- 編集モーダル -->
+        <div id="editModal" class="modal">
+            <div class="modal-content">
+                <h3>メンバー編集</h3>
+
+                <label>名前</label>
+                <input type="text" id="editName">
+
+                <label>性別</label>
+                <select id="editGender">
+                    <option value="male">男性</option>
+                    <option value="female">女性</option>
+                </select>
+
+                <label>レベル</label>
+                <select id="editLevel">
+                    <option value="3">上級</option>
+                    <option value="2">中級</option>
+                    <option value="1">ビギナー</option>
+                </select>
+
+                <div class="modal-buttons">
+                    <button onclick="saveEdit()">保存</button>
+                    <button onclick="closeModal()">キャンセル</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <div id="toast" class="toast"></div>
+    <script src="app.js"></script>
+</body>
+
+</html>
